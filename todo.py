@@ -10,6 +10,9 @@ except json.JSONDecodeError:
     raise SystemExit
 
 def add_task(task_title):
+    if task_title.strip() == "":
+        print("empty task title")
+        return
     task_list.append({"title":task_title,"done":False})
     print("your task is sucessfully added")
     update_tasks(task_list)
